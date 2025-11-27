@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PERIOD - quiz (EN)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+
+  <meta name="theme-color" content="#E76F8F">
+  <meta name="description" content="Educational quiz about menstrual health and equality.">
+
+  <style>
+    :root{
+      --brand:#E76F8F; --brand-strong:#D85C85; --bg:#FFF7F9;
+      --btn:#FFD6E0; --btn-hover:#FFB3C6; --card:#FFFFFF;
+      --fact:#FFF0F2; --pin:#FF6F99; --ok-bg:#CFF7D3; --ok-border:#21A46B;
+      --no-bg:#FFD5D5; --no-border:#C83E4D; --text:#2E2A2A; --muted:#5E5A5A;
+      --header-offset: 110px;
+    }
+    @media(max-width:640px){:root{--header-offset:88px}}
+
+    html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;}
+    html{scroll-behavior:smooth;}
+    body{
+      scroll-snap-type:y proximity;
+      background:
+        radial-gradient(900px 600px at -15% -20%,#FFE4ED 0 60%,transparent 61%),
+        radial-gradient(700px 500px at 110% 115%,#FFD6E0 0 60%,transparent 61%),
+        radial-gradient(600px 450px at 80% -10%,#FFF0F5 0 55%,transparent 56%),
+        radial-gradient(500px 400px at 30% 110%,#FFEAF1 0 50%,transparent 51%),
+        var(--bg);
+      background-attachment:fixed;
+      background-repeat:no-repeat;
+      background-size:cover;
+    }
+
+    .page{max-width:780px;margin:40px auto;padding:20px;position:relative;z-index:1}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+    .brand-logo{display:flex;justify-content:center;align-items:center;margin-bottom:8px;opacity:0;animation:fadeUp .7s ease .1s forwards}
+    .brand-logo img{width:min(70%,320px);height:auto;display:block}
+
+    p.subtitle{
+      font-family:'Comfortaa',sans-serif;font-weight:700;font-size:14px;line-height:1.4;
+      text-transform:uppercase;letter-spacing:.08em;color:#D54F7A;text-align:center;
+      background:#FFE4ED;display:inline-block;padding:6px 12px;border-radius:14px;
+      margin:6px auto 26px;box-shadow:0 3px 10px rgba(231,111,143,.08);opacity:0;animation:fadeUp .7s ease .35s forwards
+    }
+
+    .progress{height:8px;background:#FFE4ED;border-radius:8px;overflow:hidden;margin:10px 0 20px;opacity:0;animation:fadeIn .6s ease .5s forwards}
+    .progress__bar{height:100%;background:var(--brand);transition:width .3s ease}
+
+    h2{font-weight:600;color:var(--brand);margin:0 0 10px}
+    .question-card{
+      background:var(--card);border-radius:16px;padding:18px;
+      box-shadow:0 6px 20px rgba(231,111,143,.08);margin-bottom:24px;
+      scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:var(--header-offset)
+    }
+
+    .answer{
+      width:100%;box-sizing:border-box;text-align:left;
+      display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:14px 16px;
+      font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;
+      font-weight:500;font-size:16.5px;line-height:1.45;letter-spacing:.005em;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:var(--text);
+      background:var(--btn);border:2px solid transparent;border-radius:14px;
+      box-shadow:0 2px 10px rgba(231,111,143,.06);cursor:pointer;
+      transition:background-color .25s ease,border-color .25s ease
+    }
+    .answer *{font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif !important;color:inherit}
+    .answer:hover{background:var(--btn-hover)}
+    .answer[disabled]{opacity:.95;cursor:not-allowed}
+    .answer .icon{width:22px;height:22px;flex:0 0 22px;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;margin-top:2px}
+    .answer.is-correct{background:var(--ok-bg);border-color:var(--ok-border)}
+    .answer.is-wrong{background:var(--no-bg);border-color:var(--no-border)}
+    .answer.is-correct .icon,.answer.is-wrong .icon{opacity:1;transform:scale(1)}
+    .answer .text{flex:1 1 auto;text-align:left}
+
+    .fact{
+      font-family:'Poppins',sans-serif;background:var(--fact);padding:14px 16px;margin-top:12px;
+      border-left:4px solid var(--brand);border-radius:8px;font-weight:400;text-align:justify;
+      animation:fadeIn .25s ease both;line-height:1.55;font-size:15.5px
+    }
+    .source{display:inline-block;margin-top:8px;font-size:.92rem;color:#7a2d48;text-decoration:none;border-bottom:1px dashed rgba(213,79,122,.35)}
+    .source:hover,.source:focus{color:#c43d72;border-bottom-color:#c43d72;outline:none}
+
+    .next-wrap{display:flex;justify-content:center;margin-top:14px}
+    .next-btn{
+      background:var(--brand);color:#fff;border:none;border-radius:12px;padding:12px 18px;cursor:pointer;
+      font-weight:600;font-family:'Poppins',sans-serif;box-shadow:0 6px 16px rgba(231,111,143,.22);
+      transition:transform .15s ease,background-color .25s ease
+    }
+    .next-btn:hover{transform:translateY(-1px);background:var(--brand-strong)}
+    .next-btn:focus{outline:3px solid #E76F8F55;outline-offset:2px}
+
+    .fade-out{animation:fadeOut .35s ease forwards}
+    .result-screen{font-family:'Poppins',sans-serif;text-align:justify;margin-top:24px;opacity:0;animation:fadeIn .45s ease .35s forwards}
+    .result-screen h2{font-family:'Comfortaa',sans-serif;font-weight:700;color:var(--brand)}
+    .result-screen p{font-size:18px}
+
+    .to-top{
+      position:fixed;right:20px;bottom:20px;width:56px;height:56px;background:#FFFFFF;border:2px solid var(--brand);
+      border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(231,111,143,.28);
+      cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .15s ease;z-index:999
+    }
+    .to-top.show{opacity:1;pointer-events:auto}
+    .to-top:hover{transform:translateY(-2px)}
+    .to-top svg{width:24px;height:24px}.to-top svg path{fill:var(--brand)}
+
+    .help{font-family:'Poppins',sans-serif;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(231,111,143,.08);padding:18px;margin-top:28px}
+    .help h3{margin:0 0 10px;color:var(--brand)}
+    .help ul{list-style:none;padding-left:0;margin:0}
+    .help li{display:flex;align-items:flex-start;gap:10px;margin:10px 0}
+    .help li::before{content:"📍";display:inline-block;transform:translateY(1px);color:var(--pin);font-size:18px;line-height:1}
+    .help a{color:#1b1b1b;text-decoration:none;border-bottom:1px solid transparent}
+    .help a:hover{color:#c43d72;border-bottom-color:#c43d72}
+    .note{font-size:13px;color:#555;margin-top:8px;text-align:center;font-style:italic}
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <div class="brand-logo">
+      <img src="logo napis.png" onerror="this.src='logo%20napis.png'" alt="PERIOD - wordmark">
+    </div>
+
+    <p class="subtitle" aria-live="polite">
+      A quiz about health, equality and everyday experiences - made with care for everyone who menstruates.
+    </p>
+
+    <div class="progress" aria-label="Quiz progress">
+      <div class="progress__bar" id="progressBar" role="progressbar"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </div>
+
+  <!-- Back to top -->
+  <button id="toTop" class="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 4l-7 7h4v7h6v-7h4z"/>
+    </svg>
+  </button>
+
+  <script>
+    /* Always start at top */
+    window.history.scrollRestoration="manual";
+    window.addEventListener('load',()=>{window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0)});
+
+    const ICON_OK = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#21A46B" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20.3 7.7l-1.4-1.4z"/></svg>`;
+    const ICON_NO = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#C83E4D" d="M18.3 5.7l-1.9-1.9L12 8.2 7.6 3.8 5.7 5.7 10.1 10 5.7 14.3l1.9 1.9L12 11.8l4.4 4.4 1.9-1.9L13.9 10z"/></svg>`;
+
+    /* --- Questions (EN) --- */
+    const questions = [
+      {
+        q: "Why is menstruation a human rights issue?",
+        src: "https://www.unwomen.org/en/articles/explainer/period-poverty-why-millions-of-girls-and-women-cannot-afford-their-periods",
+        options: [
+          { text: "Because lack of access to hygiene limits basic rights - including health, education, and dignity.", correct: true,
+            fact: "That’s right - menstruation is a human rights issue because it touches on fundamental rights: to health, education, work, and a life lived in dignity. When people who menstruate don’t have access to products, safe sanitation, or reliable education, they are effectively excluded from public life. These barriers create systemic inequalities and perpetuate poverty." },
+          { text: "Because it relates to hormonal balance.", correct: false,
+            fact: "Biology itself doesn’t violate human rights - social, economic, and infrastructural barriers do. Problems arise when a natural process becomes a reason for exclusion, shame, or lack of access to basic hygiene. It’s not hormones, but social conditions that determine inequality." },
+          { text: "Because menstruation is a physiological process.", correct: false,
+            fact: "Physiology alone doesn’t create inequality - social factors and access to hygiene products do. Menstruation is natural, being excluded because of it is not." }
+        ]
+      },
+      {
+        q: "How does menstrual taboo affect people’s lives?",
+        src: "https://www.ohchr.org/en/stories/2024/05/breaking-taboos-around-menstrual-health-gender-equality",
+        options: [
+          { text: "It has no impact.", correct: false, fact: "Menstrual taboo has very real consequences - it reinforces shame, silence, and lack of knowledge. As a result, many people don’t talk about their needs or health issues. This silence leads to isolation, neglect, and inequality in access to education and healthcare." },
+          { text: "It’s mainly a cultural phenomenon and doesn’t affect education.", correct: false, fact: "Although menstrual taboo has cultural roots, its effects are practical and measurable. It impacts education, mental wellbeing, and self-confidence. Many girls skip classes due to shame or lack of products, while women avoid talking about their needs - which perpetuates misinformation and exclusion." },
+          { text: "It can cause shame, social isolation, and withdrawal from school or work.", correct: true,
+            fact: "That’s right - shame and taboo often lead to exclusion. Open conversations about menstruation help break these barriers, support understanding, and create safer, more equal spaces for everyone." }
+        ]
+      },
+      {
+        q: "Which group is particularly affected by menstrual exclusion?",
+        src: "https://rozowaskrzyneczka.pl/badania/",
+        options: [
+          { text: "People with high income.", correct: false, fact: "Menstrual exclusion most often affects people with limited access to support, care, and hygiene products. Higher income usually means more independence and choice, so the risk of exclusion in this group is much lower." },
+          { text: "People in residential care facilities (e.g. nursing homes), prisons, and psychiatric hospitals.", correct: true, fact: "That’s right - in care and institutional settings, even basic hygiene products are often unavailable. People living in these facilities have limited ability to buy supplies themselves, and their needs are frequently overlooked within the system." },
+          { text: "Seniors", correct: false, fact: "Good observation! Seniors can also face barriers to menstrual hygiene, especially in care homes or when dependent on others. However, studies show that the groups most at risk of exclusion are those living in institutional or custodial settings - such as care homes, prisons, and psychiatric hospitals - where privacy and systemic support are lacking." }
+        ]
+      },
+      {
+        q: "What is the difference between menstruation and ovulation?",
+        src: "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/",
+        options: [
+          { text: "Menstruation is bleeding; ovulation is the release of an egg.", correct: true, fact: "Ovulation usually occurs around the middle of the menstrual cycle. Menstruation is the shedding of the uterine lining (endometrium) that happens when pregnancy does not occur." },
+          { text: "Ovulation is the start of a period.", correct: false, fact: "Ovulation actually takes place about 14 days before menstruation in a typical 28-day cycle. Menstruation is the shedding of the uterine lining that occurs when the released egg is not fertilized." },
+          { text: "They are the same thing.", correct: false, fact: "They are distinct stages of the menstrual cycle - biologically and temporally. Ovulation happens around the middle of the cycle, while menstruation is the shedding of the uterine lining that follows if pregnancy does not occur." }
+        ]
+      },
+      {
+        q: "In Poland, how many people report being unable to afford menstrual products at a given time?",
+        src: "https://kulczykfoundation.org.pl/menstruacja/badania",
+        options: [
+          { text: "2%.", correct: false, fact: "That’s an underestimate compared to survey data. Around 7% of Polish respondents report not having enough money to buy pads or tampons when needed." },
+          { text: "7%.", correct: true, fact: "Around 7% of women surveyed in Poland report not being able to afford pads or tampons when needed. This highlights the scale of menstrual poverty even in high-income countries." },
+          { text: "10%.", correct: false, fact: "The report indicates about 7%, not 10%. While estimates vary, the data consistently show that access to menstrual products remains a significant issue for many." }
+        ]
+      },
+      {
+        q: "How does period poverty affect the economy?",
+        src: "https://www.unwomen.org/en/news-stories/explainer/2024/05/period-poverty-costs-too-much-take-action-to-end-it",
+        options: [
+          { text: "It increases women’s employment.", correct: false, fact: "Lack of access to hygiene products and safe toilets forces many people who menstruate to stay at home. Period poverty doesn’t create jobs - it takes away opportunities, lowers productivity, and costs the economy millions." },
+          { text: "It has no economic impact.", correct: false, fact: "Period poverty indirectly affects the economy through higher rates of absence from school and work, which limit educational and career opportunities. Reduced access to education and employment leads to lower incomes and economic losses for entire communities." },
+          { text: "It causes losses - people who menstruate miss school or work, reducing future participation in the workforce.", correct: true, fact: "The issue is not only social but also economic and political. Every day of absence means lost educational and professional potential, which over time results in lower earnings, reduced tax revenues, and slower labor market growth. Failing to invest in menstrual health and hygiene is a real cost to both the economy and the state." }
+        ]
+      },
+      {
+        q: "How does the language we use regarding menstruation shape attitudes?",
+        src: "https://kulczykfoundation.org.pl/menstruacja/badania",
+        options: [
+          { text: "Not at all - it's just words.", correct: false, fact: "Language shapes our social norms and the way we think about our bodies. Using euphemisms, jokes, or shame-based expressions reinforces the idea that menstruation is inappropriate or embarrassing. This strengthens taboo and makes open discussion about real needs much harder." },
+          { text: "It does not affect behaviour.", correct: false, fact: "The way we talk about menstruation directly affects both individual and social behavior. When the language we use carries shame or distance, people who menstruate are less likely to ask for help, discuss their health, or use the services and products they are entitled to." },
+          { text: "It can reinforce shame and taboo.", correct: true, fact: "Speaking about menstruation openly - without jokes, euphemisms, or embarrassment - helps remove shame and increase health awareness. It’s a simple but powerful step toward creating safety, respect, and equality in schools, workplaces, and public spaces." }
+        ]
+      },
+      {
+        q: "How much time does an average person who menstruates spend bleeding over their lifetime?",
+        src: "https://www.ahpma.co.uk/menstruation_facts_and_figures/",
+        options: [
+          { text: "About 1 year.", correct: false, fact: "That’s too little compared to roughly 500 menstrual cycles. Estimates suggest that a person who menstruates spends over 6 years of their life experiencing menstrual bleeding." },
+          { text: "About 6 years.", correct: true, fact: "Correct - estimates based on an average of about 500 cycles equal roughly 2,400 days of bleeding, or just over 6 years in total." },
+          { text: "About 10 years.", correct: false, fact: "That’s an overestimate compared to the typical number of cycles. The average calculation - around 500 cycles or 2,400 days of bleeding - adds up to just over 6 years throughout a lifetime." }
+        ]
+      },
+      {
+        q: "What does the term “information poverty” mean in the context of menstruation?",
+        src: "https://rozowaskrzyneczka.pl/badania/",
+        options: [
+          { text: "Lack of reliable knowledge about health, the menstrual cycle, and reproductive rights.", correct: true, fact: "A lack of knowledge about menstrual health increases the risk of exclusion, poor health outcomes, and disease. Information poverty particularly affects young people, migrants, and those without access to comprehensive, fact-based sexual and health education." },
+          { text: "Lack of internet access.", correct: false, fact: "While internet access can help, the key issue is the quality of information. Reliable, evidence-based education - not myths, taboos, or cultural stereotypes - is what truly reduces information poverty." },
+          { text: "Inability to purchase products.", correct: false, fact: "That refers to economic poverty, not information poverty. Information poverty means lacking accurate knowledge about health, the menstrual cycle, and reproductive rights - which can lead to shame, misinformation, and social exclusion." }
+        ]
+      },
+      {
+        q: "Why is it important to engage men and boys in menstrual health and hygiene initiatives?",
+        src: "https://www.elrha.org/news-blogs/menstrual-hygiene-management-what-have-we-learned-and-how-far-have-we-come",
+        options: [
+          { text: "Because it increases understanding and helps break social taboos.", correct: true, fact: "Involving men and boys builds understanding, respect, and shared responsibility in families, schools, and workplaces. When fathers, partners, and teachers are informed, they can better support their daughters, students, and colleagues. This strengthens community bonds, improves school environments, and reduces stigma - benefiting everyone." },
+          { text: "Because men should take the lead in menstrual programs.", correct: false, fact: "It’s not about dominance but shared responsibility. Men don’t need to “take over” the topic, but they should understand it - just as they do with other health and education issues. Their involvement helps create supportive environments where talking about menstruation isn’t a source of shame." },
+          { text: "Because it helps reduce conversations about menstruation in schools.", correct: false, fact: "The goal is openness, not silence. When boys learn about menstruation alongside girls, it becomes easier to understand that it’s a normal part of life, not something to joke about or avoid. Education based on facts and mutual respect builds empathy, maturity, and responsibility among future adults." }
+        ]
+      },
+      {
+        q: "How can we create a workplace that supports people who menstruate?",
+        src: "https://cyklkariery.pl/zdrowie-menstruacyjne/",
+        options: [
+          { text: "By providing menstrual products in restrooms, offering flexible work options, and encouraging open dialogue about health.", correct: true, fact: "Access to hygiene products, flexible working arrangements, and a culture of trust and respect improve the wellbeing of the entire team. These measures promote equality, strengthen employee loyalty, and build a positive and inclusive image of the employer." },
+          { text: "By avoiding the topic to prevent controversy.", correct: false, fact: "Silence doesn’t solve the problem, it reinforces taboos and isolates those who need support. An open approach to menstrual health shows organizational maturity and genuine care for employees. Providing products, flexibility, and a culture of trust helps create a healthier and more supportive work environment." },
+          { text: "By treating menstruation as a private issue for the employee.", correct: false, fact: "Lack of support reduces trust, comfort, and overall productivity. When employers provide menstrual products, flexibility, and open communication, they create a workplace where everyone can work better - regardless of gender or health needs." }
+        ]
+      },
+      {
+        q: "Why do some refugee women not take preventive medical tests (e.g. Pap smears)?",
+        src: "https://rozowaskrzyneczka.pl/badania/",
+        options: [
+          { text: "Because they are unnecessary.", correct: false, fact: "Preventive tests are essential for disease prevention, early diagnosis saves lives. The problem isn’t a lack of need but a lack of information: about 64% of surveyed women are unaware of which medical services are free of charge. Additional barriers include language difficulties and a lack of trust in the healthcare system." },
+          { text: "Because they don’t know these benefits exist or are free.", correct: true, fact: "This is the most common reason. Around 64% of refugee women do not know that preventive tests, including Pap smears, are free and available. Language barriers, lack of translated materials, and mistrust of institutions often lead many women to skip screenings that could save their health or even their lives." },
+          { text: "Because they are legally unavailable.", correct: false, fact: "That’s not true - these services are legally available, but access is limited by lack of information and communication. Around 64% of surveyed women are unaware of the range of free services, and barriers such as language, cultural differences, and mistrust of medical staff mean that availability doesn’t always translate into real access." }
+        ]
+      },
+      {
+        q: "Why is it important to provide free menstrual products in schools and public institutions?",
+        src: "https://www.unwomen.org/en/news-stories/explainer/2024/05/period-poverty-costs-too-much-take-action-to-end-it",
+        options: [
+          { text: "To increase comfort only in state buildings.", correct: false, fact: "It’s not just about comfort, nor is it limited to public institutions. Free menstrual products are needed everywhere people study, work, and spend time - in schools, universities, offices, libraries, and cultural spaces. This is about equality, health, and ensuring everyone can fully participate in social life." },
+          { text: "To ensure equal access to education and support people who menstruate.", correct: true, fact: "Providing free menstrual products in schools and public institutions is a practical step toward equality and better health. It helps students stay in class, improves focus and wellbeing, and builds a culture of openness. It’s an investment in education and social justice." },
+          { text: "To promote a specific brand of products.", correct: false, fact: "This isn’t a marketing initiative, it’s a policy for equality and public health. Where free products are provided, people feel more supported and included, and participation in school and community life improves." }
+        ]
+      },
+      {
+        q: "How can local communities address period poverty?",
+        src: "https://www.unwomen.org/en/news-stories/explainer/2024/05/period-poverty-costs-too-much-take-action-to-end-it",
+        options: [
+          { text: "Through education and creating access points for free products.", correct: true, fact: "An effective approach combines products, education, infrastructure, and community engagement. Access to hygiene products is essential, but breaking taboos and providing reliable health information are just as important. When communities get involved - from open discussions to local initiatives - the scale of period poverty can be significantly reduced." },
+          { text: "By banning conversations about menstruation.", correct: false, fact: "Silence strengthens taboo, shame, and misinformation. Without openness, many people don’t feel comfortable asking for help or using available support. Honest dialogue and education are the only ways to create lasting change." },
+          { text: "By shortening school hours during menstruation.", correct: false, fact: "That’s a short-term fix that doesn’t address the real issue but rather reinforces exclusion. Instead of limiting access to education, schools should provide menstrual products and include menstrual health in their curriculum. Education and accessibility are the true tools of equality." }
+        ]
+      }
+    ];
+
+    let score = 0;
+    let answered = 0;
+
+    const container = document.getElementById("quiz-container");
+    const bar = document.getElementById("progressBar");
+
+    function render(){
+      container.innerHTML = "";
+      questions.forEach((q, i) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.dataset.index = i;
+
+        const title = document.createElement("h2");
+        title.textContent = `Question ${i + 1}: ${q.q}`;
+        card.appendChild(title);
+
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "answer";
+          btn.type = "button";
+          btn.innerHTML = `<span class="icon" aria-hidden="true"></span><span class="text">${opt.text}</span>`;
+
+          btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            [...card.querySelectorAll(".answer")].forEach(b => b.disabled = true);
+
+            const iconEl = btn.querySelector(".icon");
+            if (opt.correct) {
+              btn.classList.add("is-correct");
+              iconEl.outerHTML = `<span class="icon" aria-hidden="true">${ICON_OK}</span>`;
+              score++;
+            } else {
+              btn.classList.add("is-wrong");
+              iconEl.outerHTML = `<span class="icon" aria-hidden="true">${ICON_NO}</span>`;
+            }
+
+            const fact = document.createElement("div");
+            fact.className = "fact";
+            const sourceLink = `<br><a class="source" href="${q.src}" target="_blank" rel="noopener">Source: open article/report</a>`;
+            fact.innerHTML = (opt.fact || "Thanks for your answer.") + sourceLink;
+            card.appendChild(fact);
+
+            const nextWrap = document.createElement("div");
+            nextWrap.className = "next-wrap";
+            nextWrap.innerHTML = `<button type="button" class="next-btn" aria-label="Go to the next question">Next</button>`;
+            nextWrap.querySelector(".next-btn").addEventListener("click", () => goNext(card));
+            card.appendChild(nextWrap);
+            nextWrap.querySelector(".next-btn").focus();
+
+            answered++;
+            bar.style.width = `${(answered/questions.length)*100}%`;
+            bar.setAttribute('aria-valuenow', Math.round((answered/questions.length)*100));
+          });
+
+          card.appendChild(btn);
+        });
+
+        container.appendChild(card);
+      });
+
+      const first = container.querySelector('.question-card');
+      if (first) first.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    function goNext(currentCard){
+      const next = currentCard.nextElementSibling;
+      if (next && next.classList.contains('question-card')) {
+        next.scrollIntoView({ behavior:'smooth', block:'start' });
+      } else {
+        container.classList.add('fade-out');
+        setTimeout(showResult, 380);
+      }
+    }
+
+    function showResult(){
+      container.innerHTML = "";
+      container.classList.remove('fade-out');
+
+      const total = questions.length;
+      const msg =
+        score === total
+          ? "Excellent - it’s clear you care about the topic of menstrual health and equity."
+          : score >= Math.ceil(total/2)
+          ? "Well done. Every answer is a step toward more awareness and understanding."
+          : "Learning is a process - this quiz is a starting point for talking about health, equity and everyday experiences of people who menstruate.";
+
+      const res = document.createElement("div");
+      res.className = "result-screen";
+      res.innerHTML = `<h2>Your score: ${score}/${total}</h2><p>${msg}</p>`;
+
+      const help = document.createElement("section");
+      help.className = "help";
+      help.innerHTML = `
+        <h3>Where to find help & information</h3>
+        <ul>
+          <li><a href="https://rozowaskrzyneczka.pl" target="_blank" rel="noopener">Różowa Skrzyneczka (Pink Box) - rozowaskrzyneczka.pl</a></li>
+          <li><a href="https://federa.org.pl" target="_blank" rel="noopener">FEDERA - federa.org.pl</a></li>
+          <li><a href="https://ponton.org.pl" target="_blank" rel="noopener">Grupa Ponton - ponton.org.pl</a></li>
+          <li><a href="https://okresowakoalicja.pl" target="_blank" rel="noopener">Okresowa Koalicja - okresowakoalicja.pl</a></li>
+          <li><a href="https://www.akcjamenstruacja.pl" target="_blank" rel="noopener">Akcja Menstruacja - akcjamenstruacja.pl</a></li>
+          <li><a href="https://kulczykfoundation.org.pl/menstruacja" target="_blank" rel="noopener">Kulczyk Foundation - menstruation (research & campaigns)</a></li>
+          <li><a href="https://www.unicef.org/wash/menstrual-hygiene" target="_blank" rel="noopener">UNICEF - Menstrual health & hygiene</a></li>
+          <li><a href="https://www.unwomen.org/en" target="_blank" rel="noopener">UN Women - menstrual equity</a></li>
+          <li><a href="https://www.nhs.uk/conditions/periods/" target="_blank" rel="noopener">NHS - periods: symptoms & the cycle</a></li>
+          <li><span class="desc">Poland NFZ helpline: +48 800 190 590 (PL/UA/RU/EN)</span></li>
+        </ul>
+        <p class="note">Note: some linked articles are originally in Polish - automatic translation may contain small inaccuracies.</p>
+      `;
+
+      container.appendChild(res);
+      container.appendChild(help);
+
+      setTimeout(() => {
+        container.scrollIntoView({ behavior:'smooth', block:'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 60);
+    }
+
+    render();
+
+    /* Back-to-top button */
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", ()=> {
+      if (window.scrollY > 300) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    });
+    toTop.addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+  </script>
+</body>
+</html>

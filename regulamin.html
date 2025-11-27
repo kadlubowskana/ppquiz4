@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>PERIOD — Regulamin / Terms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <meta name="theme-color" content="#E76F8F">
+
+  <style>
+    :root{
+      --bg:#FFF7F9;
+      --brand:#E76F8F;
+      --btn:#FFD6E0;
+      --btn-hover:#FFB3C6;
+      --text:#2E2A2A;
+      --muted:#6b6b6b;
+      --card:#FFFFFF;
+    }
+
+    *{box-sizing:border-box;}
+
+    html, body{
+      margin:0;
+      padding:0;
+      min-height:100vh;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Quicksand',sans-serif;
+    }
+
+    body{
+      display:flex;
+      justify-content:center;
+      padding:24px 12px;
+    }
+
+    main{
+      width:100%;
+      max-width:880px;
+    }
+
+    @media(min-width:768px){
+      body{
+        padding:40px 24px;
+      }
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:24px;
+      box-shadow:0 14px 40px rgba(231,111,143,.18);
+      padding:24px 18px 26px;
+    }
+
+    @media(min-width:768px){
+      .card{
+        border-radius:26px;
+        padding:28px 32px 32px;
+      }
+    }
+
+    .back{
+      margin-bottom:16px;
+    }
+
+    .back a{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:14px;
+      text-decoration:none;
+      color:var(--brand);
+    }
+
+    .back a::before{
+      content:"←";
+      font-size:16px;
+    }
+
+    h1{
+      font-size:22px;
+      color:var(--brand);
+      margin:0 0 6px;
+      text-align:center;
+    }
+
+    .subtitle{
+      text-align:center;
+      font-size:14px;
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+
+    hr{
+      border:none;
+      height:1px;
+      background:linear-gradient(90deg,transparent,#F5C3D2,transparent);
+      margin:18px 0 20px;
+    }
+
+    /* TOC */
+    .toc-wrapper{
+      background:#FFF5F8;
+      border-radius:18px;
+      padding:14px 14px 12px;
+      border:1px solid #F5C3D2;
+      margin-bottom:18px;
+    }
+
+    .toc-title{
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#C5466F;
+      margin:0 0 6px;
+    }
+
+    .toc{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    @media(min-width:700px){
+      .toc{
+        flex-direction:row;
+        gap:24px;
+      }
+    }
+
+    .toc-block{
+      flex:1;
+    }
+
+    .toc-block-title{
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin:0 0 4px;
+    }
+
+    .toc-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      font-size:13px;
+    }
+
+    .toc-list li{
+      margin-bottom:2px;
+    }
+
+    .toc-list a{
+      text-decoration:none;
+      color:var(--brand);
+    }
+
+    .toc-list a:hover{
+      text-decoration:underline;
+      text-underline-offset:2px;
+    }
+
+    /* SEKCJE */
+    h2{
+      font-size:16px;
+      margin:18px 0 6px;
+      color:var(--brand);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:22px;
+      padding:2px 7px;
+      border-radius:999px;
+      background:#FFD6E0;
+      font-size:12px;
+      font-weight:700;
+      color:#C5466F;
+    }
+
+    p, li{
+      font-size:14px;
+      line-height:1.6;
+      text-align:justify;
+    }
+
+    ul{
+      padding-left:20px;
+      margin:4px 0 10px;
+    }
+
+    .lang-heading{
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin:26px 0 2px;
+      text-align:center;
+    }
+
+    .footer-note{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:14px;
+      text-align:justify;
+    }
+
+    .lang-divider{
+      margin:24px 0;
+      border:none;
+      height:1px;
+      background:linear-gradient(90deg,transparent,#E76F8F,transparent);
+      opacity:0.6;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="back">
+    <a href="index.html">Powrót do strony startowej / Back to start</a>
+  </div>
+
+  <section class="card">
+    <h1>Regulamin użytkowania strony periodprojectquiz.pl oraz quizu „PERIOD.”</h1>
+    <p class="subtitle">Terms of use of the periodprojectquiz.pl website and “PERIOD.” quiz</p>
+
+    <!-- TOC -->
+    <div class="toc-wrapper">
+      <p class="toc-title">Spis treści / Table of contents</p>
+      <div class="toc">
+        <div class="toc-block">
+          <p class="toc-block-title">PL</p>
+          <ul class="toc-list">
+            <li><a href="#pl-1">1. Organizator i tło projektu</a></li>
+            <li><a href="#pl-2">2. Zakres działania</a></li>
+            <li><a href="#pl-3">3. Warunki korzystania</a></li>
+            <li><a href="#pl-4">4. Dane użytkownika i prywatność</a></li>
+            <li><a href="#pl-5">5. Prawa autorskie i zasady korzystania</a></li>
+            <li><a href="#pl-6">6. Zasady uczestnictwa w Quizie</a></li>
+            <li><a href="#pl-7">7. Wyłączenie odpowiedzialności</a></li>
+            <li><a href="#pl-8">8. Zmiany regulaminu</a></li>
+            <li><a href="#pl-9">9. Zasady uczestnictwa w Quizie</a></li>
+            <li><a href="#pl-10">10. Postanowienia końcowe</a></li>
+          </ul>
+        </div>
+        <div class="toc-block">
+          <p class="toc-block-title">EN</p>
+          <ul class="toc-list">
+            <li><a href="#en-1">1. Organiser and project background</a></li>
+            <li><a href="#en-2">2. Scope of activity</a></li>
+            <li><a href="#en-3">3. Conditions of use</a></li>
+            <li><a href="#en-4">4. User data and privacy</a></li>
+            <li><a href="#en-5">5. Copyright and use</a></li>
+            <li><a href="#en-6">6. Rules of participation in the Quiz</a></li>
+            <li><a href="#en-7">7. Disclaimer of liability</a></li>
+            <li><a href="#en-8">8. Amendments to the Terms</a></li>
+            <li><a href="#en-9">9. Rules of participation in the Quiz</a></li>
+            <li><a href="#en-10">10. Final provisions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- CZĘŚĆ PL -->
+    <p class="lang-heading">Wersja polska</p>
+
+    <h2 id="pl-1"><span class="badge">1</span> Organizator i tło projektu</h2>
+    <p>
+      1.1. Strona periodprojectquiz.pl oraz udostępniany na niej quiz edukacyjny są projektem Koła Naukowego Zarządzania Projektami Społecznymi (ZPS) działającego na Wydziale Nauk Społecznych Uniwersytetu Wrocławskiego, które pełni rolę właściciela i administratora projektu.
+    </p>
+    <p>
+      1.2. Quiz został opracowany w ramach przedsięwzięcia projektu „PERIOD.”, którego celem jest rozmowa o zdrowiu, równości i codziennych doświadczeniach osób menstruujących.
+    </p>
+    <p>
+      1.3. W ramach realizacji projektu właścicielem Quizu oraz serwisu periodprojectquiz.pl jest Koło Naukowe ZPS, które zarządza projektem oraz jego publikacją w serwisie.
+    </p>
+
+    <h2 id="pl-2"><span class="badge">2</span> Zakres działania</h2>
+    <p>
+      2.1. Quiz ma charakter wyłącznie informacyjny oraz edukacyjny.
+    </p>
+    <p>
+      2.2. Udział w Quizie nie wiąże się z możliwością wygrania nagrody, uzyskania korzyści finansowej ani udziału w konkursie – Quiz nie ma charakteru losowania, loterii ani gry hazardowej.
+    </p>
+    <p>
+      2.3. Serwis ma charakter edukacyjny i niekomercyjny.
+    </p>
+
+    <h2 id="pl-3"><span class="badge">3</span> Warunki korzystania</h2>
+    <p>
+      3.1. Korzystanie z Quizu oznacza akceptację niniejszego Regulaminu.
+    </p>
+    <p>
+      3.2. Użytkownik zobowiązuje się do korzystania z Quizu zgodnie z jego przeznaczeniem oraz zasadami współżycia społecznego.
+    </p>
+    <p>
+      3.3. Użytkownik zobowiązuje się nie wykorzystywać Quizu w sposób sprzeczny z prawem, dobrymi obyczajami lub obowiązującymi przepisami.
+    </p>
+
+    <h2 id="pl-4"><span class="badge">4</span> Dane użytkownika i prywatność</h2>
+    <p>
+      4.1. Quiz nie wymaga żadnej formy logowania ani podawania danych identyfikujących użytkownika (np. imię, nazwisko, e-mail).
+    </p>
+    <p>
+      4.2. Quiz nie stosuje mechanizmów śledzących użytkowników (trackingu) ani analityki zbierającej dane osobowe lub behawioralne w celu identyfikacji uczestników.
+    </p>
+    <p>
+      4.3. Wykorzystywanie plików cookie lub podobnych technologii może być ograniczone wyłącznie do funkcjonowania serwisu (np. utrzymanie sesji) i nie jest ukierunkowane na profilowanie użytkownika.
+    </p>
+
+    <h2 id="pl-5"><span class="badge">5</span> Prawa autorskie i zasady korzystania</h2>
+    <p>
+      5.1. Kod źródłowy i treści edukacyjne quizu stanowią utwór w rozumieniu ustawy o prawie autorskim i prawach pokrewnych.
+    </p>
+    <p>
+      5.2. Autorskie prawa osobiste do kodu i treści należą do ich autorek, tj. członkiń Koła Naukowego ZPS.
+    </p>
+    <p>
+      5.3. Koło Naukowe posiada prawo do korzystania z kodu i materiałów w ramach projektu oraz ich publikacji w serwisie.
+    </p>
+    <p>
+      5.4. Wszystkie elementy Quizu – w tym treści, grafiki, układ – stanowią własność Organizatora lub zostały wykorzystane za zgodą właścicieli praw autorskich.
+    </p>
+    <p>
+      5.5. Zabrania się kopiowania, rozpowszechniania, modyfikowania lub wykorzystywania Quizu lub jego części do celów komercyjnych bez uprzedniej pisemnej zgody Organizatora.
+    </p>
+
+    <h2 id="pl-6"><span class="badge">6</span> Zasady uczestnictwa w Quizie</h2>
+    <p>
+      6.1. Uczestnictwo w quizie odbywa się poprzez interaktywny formularz dostępny na stronie periodprojectquiz.pl. Użytkownik udziela odpowiedzi, wybierając jedną z dostępnych opcji.
+    </p>
+    <p>
+      6.2. Po udzieleniu odpowiedzi użytkownik potwierdza ją za pomocą przycisku „Dalej”. Transmisja odpowiedzi odbywa się automatycznie i nie wymaga podawania danych osobowych.
+    </p>
+    <p>
+      6.3. Odpowiedzi użytkowników są przetwarzane wyłącznie w celu wyświetlenia wyniku, nie są używane ani przetwarzane do tworzenia statystyk zbiorczych.
+    </p>
+    <p>
+      6.4. Organizator nie przechowuje odpowiedzi w sposób pozwalający na ustalenie tożsamości użytkownika ani w żaden inny sposób co jest jednoznaczne z faktem, że odpowiedzi nie są udostępniane podmiotom trzecim, nie służą profilowaniu ani celom komercyjnym.
+    </p>
+    <p>
+      6.5. Quiz działa w pełni po stronie przeglądarki użytkownika. Odpowiedzi udzielane podczas rozwiązywania Quizu są przetwarzane wyłącznie lokalnie - w pamięci skryptu - i służą jedynie do obliczenia i wyświetlenia wyniku. Odpowiedzi nie są wysyłane do żadnego serwera, nie są zapisywane, nie są archiwizowane, nie są profilowane ani nie są w żaden sposób udostępniane Organizatorowi lub podmiotom trzecim. Po zamknięciu strony wszystkie odpowiedzi zostają automatycznie utracone.
+    </p>
+
+    <h2 id="pl-7"><span class="badge">7</span> Wyłączenie odpowiedzialności</h2>
+    <p>
+      7.1. Quiz udostępniany jest „tak, jak jest” („as is”), bez gwarancji co do jego dostępności, poprawności treści, kompletności lub przydatności.
+    </p>
+    <p>
+      7.2. Organizator nie ponosi odpowiedzialności za skutki decyzji lub działań podjętych w oparciu o treści Quizu.
+    </p>
+    <p>
+      7.3. Organizator nie ponosi odpowiedzialności za przerwy w działaniu serwisu, utratę danych, złe funkcjonowanie Quizu z przyczyn technicznych lub związanych z dostępem do Internetu.
+    </p>
+
+    <h2 id="pl-8"><span class="badge">8</span> Zmiany regulaminu</h2>
+    <p>
+      8.1. Organizator zastrzega sobie prawo do wprowadzania zmian w niniejszym Regulaminie.
+    </p>
+    <p>
+      8.2. O zmianach Regulaminu użytkownicy nie będą informowani indywidualnie - obowiązują one od momentu ich opublikowania w serwisie periodprojectquiz.pl.
+    </p>
+
+    <h2 id="pl-9"><span class="badge">9</span> Zasady uczestnictwa w Quizie</h2>
+    <p>
+      9.1. Uczestnictwo w quizie odbywa się poprzez interaktywny formularz dostępny na stronie periodprojectquiz.pl. Użytkownik udziela odpowiedzi, wybierając jedną z dostępnych opcji.
+    </p>
+    <p>
+      9.2. Po udzieleniu odpowiedzi użytkownik potwierdza ją za pomocą przycisku „Dalej”. Transmisja odpowiedzi odbywa się automatycznie i nie wymaga podawania danych osobowych.
+    </p>
+    <p>
+      9.3. Odpowiedzi użytkowników są przetwarzane wyłącznie w celu wyświetlenia wyniku, nie są używane ani przetwarzane do tworzenia statystyk zbiorczych.
+    </p>
+    <p>
+      9.4. Organizator nie przechowuje odpowiedzi w sposób pozwalający na ustalenie tożsamości użytkownika ani w żaden inny sposób co jest jednoznaczne z faktem, że odpowiedzi nie są udostępniane podmiotom trzecim, nie służą profilowaniu ani celom komercyjnym.
+    </p>
+
+    <h2 id="pl-10"><span class="badge">10</span> Postanowienia końcowe</h2>
+    <p>
+      10.1. Regulamin podlega prawu Rzeczypospolitej Polskiej.
+    </p>
+    <p>
+      10.2. W przypadku, gdyby jakiekolwiek postanowienie Regulaminu okazało się nieważne lub niewykonalne, pozostałe postanowienia pozostają w mocy.
+    </p>
+    <p>
+      10.3. Korzystanie z Quizu oznacza, że użytkownik zapoznał się z Regulaminem i akceptuje jego warunki.
+    </p>
+
+    <hr class="lang-divider">
+
+    <!-- CZĘŚĆ EN -->
+    <p class="lang-heading">English version</p>
+
+    <h2 id="en-1"><span class="badge">1</span> Organiser and project background</h2>
+    <p>
+      1.1. The website periodprojectquiz.pl and the educational quiz made available on it are a project of the Student Scientific Association for Social Project Management (ZPS), operating at the Faculty of Social Sciences of the University of Wrocław, which acts as the owner and administrator of the project.
+    </p>
+    <p>
+      1.2. The quiz was developed as part of the “PERIOD.” project, whose aim is to open a conversation about health, equity, and the everyday experiences of people who menstruate.
+    </p>
+    <p>
+      1.3. As part of the implementation of the project, the owner of the Quiz and the periodprojectquiz.pl website is the ZPS Student Association, which manages the project and its publication on the website.
+    </p>
+
+    <h2 id="en-2"><span class="badge">2</span> Scope of activity</h2>
+    <p>
+      2.1. The quiz is purely informational and educational in nature.
+    </p>
+    <p>
+      2.2. Participation in the Quiz does not involve the possibility of winning a prize, obtaining financial benefits or taking part in a contest – the Quiz does not constitute a draw, lottery, or gambling game.
+    </p>
+    <p>
+      2.3. The website is educational and non-commercial in nature.
+    </p>
+
+    <h2 id="en-3"><span class="badge">3</span> Conditions of use</h2>
+    <p>
+      3.1. Using the Quiz means acceptance of these Terms.
+    </p>
+    <p>
+      3.2. The user undertakes to use the Quiz in accordance with its purpose and with general principles of social coexistence.
+    </p>
+    <p>
+      3.3. The user undertakes not to use the Quiz in a manner contrary to the law, good practice, or applicable regulations.
+    </p>
+
+    <h2 id="en-4"><span class="badge">4</span> User data and privacy</h2>
+    <p>
+      4.1. The Quiz does not require any form of login or provision of data identifying the user (e.g. name, surname, e-mail).
+    </p>
+    <p>
+      4.2. The Quiz does not use tracking mechanisms or analytics that collect personal or behavioural data for the purpose of identifying participants.
+    </p>
+    <p>
+      4.3. The use of cookies or similar technologies may be limited solely to the functioning of the website (e.g. maintaining a session) and is not aimed at profiling the user.
+    </p>
+
+    <h2 id="en-5"><span class="badge">5</span> Copyright and rules of use</h2>
+    <p>
+      5.1. The Quiz source code and educational content constitute a work within the meaning of the Polish Act on Copyright and Related Rights.
+    </p>
+    <p>
+      5.2. Moral rights to the code and content belong to their authors, i.e. members of the ZPS Student Association.
+    </p>
+    <p>
+      5.3. The Student Association has the right to use the code and materials within the project and to publish them on the website.
+    </p>
+    <p>
+      5.4. All elements of the Quiz – including content, graphics, and layout – are the property of the Organiser or have been used with the consent of the copyright holders.
+    </p>
+    <p>
+      5.5. It is prohibited to copy, distribute, modify or use the Quiz or any part of it for commercial purposes without the prior written consent of the Organiser.
+    </p>
+
+    <h2 id="en-6"><span class="badge">6</span> Rules of participation in the Quiz</h2>
+    <p>
+      6.1. Participation in the Quiz takes place through an interactive form available on the website periodprojectquiz.pl. The user gives answers by selecting one of the available options.
+    </p>
+    <p>
+      6.2. After giving an answer, the user confirms it via the “Next” button. Transmission of answers takes place automatically and does not require the provision of personal data.
+    </p>
+    <p>
+      6.3. Users’ answers are processed solely for the purpose of displaying the result and are not used or processed to create aggregate statistics.
+    </p>
+    <p>
+      6.4. The Organiser does not store answers in a manner that would allow the user’s identity to be determined, or in any other way, which also means that answers are not shared with third parties, are not used for profiling, and are not used for commercial purposes.
+    </p>
+    <p>
+      6.5. The Quiz operates entirely on the user’s browser side. Answers given while completing the Quiz are processed only locally – in the script’s memory – and serve solely to calculate and display the result. Answers are not sent to any server, not stored, not archived, not profiled, and are in no way made available to the Organiser or third parties. After closing the page, all answers are automatically lost.
+    </p>
+
+    <h2 id="en-7"><span class="badge">7</span> Disclaimer of liability</h2>
+    <p>
+      7.1. The Quiz is made available “as is”, without any guarantees as to its availability, correctness, completeness or usefulness.
+    </p>
+    <p>
+      7.2. The Organiser is not liable for the consequences of decisions or actions taken on the basis of the Quiz content.
+    </p>
+    <p>
+      7.3. The Organiser is not liable for interruptions in the functioning of the website, loss of data, or malfunctions of the Quiz resulting from technical reasons or internet access issues.
+    </p>
+
+    <h2 id="en-8"><span class="badge">8</span> Amendments to the Terms</h2>
+    <p>
+      8.1. The Organiser reserves the right to amend these Terms.
+    </p>
+    <p>
+      8.2. Users will not be informed individually of any amendments – they apply from the moment they are published on the periodprojectquiz.pl website.
+    </p>
+
+    <h2 id="en-9"><span class="badge">9</span> Rules of participation in the Quiz</h2>
+    <p>
+      9.1. Participation in the Quiz takes place through an interactive form available on the website periodprojectquiz.pl. The user gives answers by selecting one of the available options.
+    </p>
+    <p>
+      9.2. After giving an answer, the user confirms it via the “Next” button. Transmission of answers takes place automatically and does not require the provision of personal data.
+    </p>
+    <p>
+      9.3. Users’ answers are processed solely for the purpose of displaying the result and are not used or processed to create aggregate statistics.
+    </p>
+    <p>
+      9.4. The Organiser does not store answers in a manner that would allow the user’s identity to be determined, or in any other way, which also means that answers are not shared with third parties, are not used for profiling, and are not used for commercial purposes.
+    </p>
+
+    <h2 id="en-10"><span class="badge">10</span> Final provisions</h2>
+    <p>
+      10.1. These Terms are governed by the law of the Republic of Poland.
+    </p>
+    <p>
+      10.2. Should any provision of these Terms prove invalid or unenforceable, the remaining provisions shall remain in force.
+    </p>
+    <p>
+      10.3. Using the Quiz means that the user has read these Terms and accepts their conditions.
+    </p>
+
+    <p class="footer-note">
+      Niniejszy regulamin ma charakter informacyjny i został przygotowany na potrzeby projektu edukacyjnego.
+      Nie zastępuje indywidualnej porady prawnej ani specjalistycznej konsultacji. /
+      These Terms are informational in nature and were prepared for the purposes of an educational project.
+      They do not replace individual legal advice or professional consultation.
+    </p>
+
+  </section>
+</main>
+</body>
+</html>

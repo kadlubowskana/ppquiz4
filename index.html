@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PERIOD — start</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <meta name="theme-color" content="#E76F8F">
+
+  <style>
+    :root{
+      --bg:#FFF7F9;
+      --brand:#E76F8F;
+      --btn:#FFD6E0;
+      --btn-hover:#FFB3C6;
+      --text:#2E2A2A;
+      --muted:#6b6b6b;
+      --card:#FFFFFF;
+    }
+
+    *{box-sizing:border-box;}
+
+    html, body{
+      margin:0;
+      padding:0;
+      min-height:100vh;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Quicksand',sans-serif;
+    }
+
+    .page{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px 12px;
+    }
+
+    .card{
+      width:100%;
+      max-width:680px;
+      background:var(--card);
+      border-radius:24px;
+      padding:32px 22px 28px;
+      text-align:center;
+      box-shadow:0 14px 40px rgba(231,111,143,.18);
+    }
+
+    @media (min-width:768px){
+      .page{
+        padding:40px 24px;
+      }
+      .card{
+        padding:36px 32px 32px;
+        border-radius:26px;
+      }
+    }
+
+  .logo{
+  margin-bottom:40px;   
+    }
+
+    .logo img{
+      width:min(55vw,220px);
+      height:auto;
+      opacity:0;
+      transition:opacity .4s ease;
+      display:block;
+      margin:0 auto;
+    }
+    .logo img.is-loaded{ opacity:1; }
+
+    /* ZMIENNY NAGŁÓWEK */
+   
+.headline{
+  font-size:20px;
+  line-height:1.45;
+  color:var(--brand);
+  margin:0 0 34px;          
+  max-width:620px;
+  margin-left:auto;
+  margin-right:auto;
+  min-height:76px;
+  opacity:1;
+  font-weight:700;           /* BOLD */
+  transition:opacity .4s ease;
+}
+
+    }
+
+    .headline--hidden{
+      opacity:0;
+    }
+
+    @media (min-width:768px){
+      .headline{ font-size:22px; }
+    }
+
+    .language{
+      margin-top:4px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-bottom:4px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      background:var(--btn);
+      border:none;
+      border-radius:999px;
+      padding:10px 18px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+      min-width:72px;
+      box-shadow:0 4px 14px rgba(0,0,0,.06);
+    }
+    .btn:hover{ background:var(--btn-hover); }
+
+    .divider{
+      height:1px;
+      width:100%;
+      margin:22px 0 18px;
+      background:linear-gradient(90deg, transparent, #F6C2D3, transparent);
+    }
+
+
+    /* REGULAMIN */
+    .rules-box{
+      background:#FFF7FA;
+      border-radius:16px;
+      padding:14px 14px 12px;
+      border:1px solid #F5C3D2;
+      text-align:left;
+    }
+
+    .rules-title{
+      font-size:13px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:#C5466F;
+      margin:0 0 8px;
+    }
+
+    .agree-area{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .agree-row{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+    }
+
+    .agree-checkbox{
+      width:18px;
+      height:18px;
+      margin-top:2px;
+      accent-color:var(--brand);
+      flex-shrink:0;
+    }
+
+    .terms-label{
+      cursor:pointer;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      text-align:justify;
+    }
+
+    .terms-link{
+      text-decoration:underline;
+      text-underline-offset:2px;
+      color:var(--brand);
+      font-weight:600;
+      font-size:12.5px;
+      white-space:nowrap;
+    }
+
+    .note{
+      font-size:13px;
+      margin-top:6px;
+      display:none;
+    }
+    .note.error{
+      color:#D33939;
+      font-weight:600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+    <section class="card">
+
+      <div class="logo">
+        <img id="logoImg" src="" alt="Logo projektu PERIOD" />
+      </div>
+
+      <!-- ZMIENNY CAŁY NAGŁÓWEK (PL/EN) -->
+      <p class="headline" id="headline"></p>
+
+      <div class="language">
+        <button class="btn" onclick="go('pl')">PL</button>
+        <button class="btn" onclick="go('en')">EN</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- REGULAMIN -->
+      <div class="rules-box">
+        <p class="rules-title">Regulamin / Terms</p>
+
+        <div class="agree-area">
+          <div class="agree-row">
+            <input id="agree" class="agree-checkbox" type="checkbox" />
+            <label for="agree" class="terms-label">
+              Przeczytał_m i akceptuję regulamin / I have read and accept the Terms — 
+              <a class="terms-link" href="regulamin.html" target="_blank">Regulamin / Terms (PL + EN)</a>
+            </label>
+          </div>
+
+          <div class="note" id="agreeNote"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+<script>
+/* CAŁY NAGŁÓWEK NAPRZEMIENNY PL <-> EN */
+const headline = document.getElementById('headline');
+
+const headlines = [
+  "Witaj w quizie projektu PERIOD. Rozmawiamy o zdrowiu, równości i doświadczeniach osób menstruujących.",
+  "Welcome to the PERIOD. project quiz. We talk about health, equity, and the experiences of people who menstruate."
+];
+
+let hIndex = 0;
+
+function rotateHeadline(){
+  headline.classList.add("headline--hidden"); // fade-out
+  setTimeout(()=>{
+    hIndex = (hIndex + 1) % headlines.length;
+    headline.textContent = headlines[hIndex];
+    headline.classList.remove("headline--hidden"); // fade-in
+  }, 400);
+}
+
+headline.textContent = headlines[0];
+setInterval(rotateHeadline, 5000);
+
+
+/* Walidacja regulaminu */
+function go(lang){
+  const agree = document.getElementById('agree');
+  const note = document.getElementById('agreeNote');
+
+  if(!agree.checked){
+    note.style.display = 'block';
+    note.classList.add('error');
+    note.textContent = "Musisz zaakceptować regulamin, aby kontynuować.";
+    setTimeout(()=>{ note.style.display='none'; }, 3000);
+    return;
+  }
+
+  window.location.href = lang === 'pl' ? 'quiz.html' : 'quiz_en.html';
+}
+
+
+/* Ładowanie logo */
+const logo = document.getElementById('logoImg');
+const candidates = [
+  'logo kropla.png',
+  'logo%20kropla.png'
+];
+
+(function loadLogo(){
+  let i = 0;
+  function tryNext(){
+    if(i >= candidates.length){
+      logo.style.display='none';
+      return;
+    }
+    const img = new Image();
+    img.onload = ()=>{
+      logo.src = candidates[i];
+      logo.classList.add('is-loaded');
+    };
+    img.onerror = tryNext;
+    img.src = candidates[i++];
+  }
+  tryNext();
+})();
+</script>
+
+</body>
+</html>
